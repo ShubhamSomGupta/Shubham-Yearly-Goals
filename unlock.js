@@ -1,5 +1,6 @@
 const secret = new URLSearchParams(location.hash.slice(1)).get('key');
 const fields = Array.from(document.querySelectorAll('.digits input'));
+const statusMessage = document.querySelector('#status');
 const group = document.querySelector('fieldset');
 const error = document.querySelector('#error');
 
@@ -22,6 +23,7 @@ fields.forEach((field, index) => {
 
 function enterDigits(index, value) {
   error.textContent = '';
+  fields.forEach(field => field.removeAttribute('aria-invalid'));
   const digits = value.replace(/\D/g, '').slice(0, fields.length - index);
   fields[index].value = '';
   if (!digits) return;
@@ -42,6 +44,7 @@ async function unlock(pin) {
     return;
   }
   group.disabled = true;
+  statusMessage.textContent = 'Unlocking…';
   try {
     const response = await fetch('./portfolio.bin');
     if (!response.ok) throw Error();
@@ -61,7 +64,9 @@ async function unlock(pin) {
     const script=doc.createElement('script'); script.type='module'; script.textContent=js; doc.body.append(script);
   } catch {
     error.textContent = 'Unable to unlock. Check your private link and PIN.';
+    statusMessage.textContent = '';
     group.disabled = false;
+    fields.forEach(field => field.setAttribute('aria-invalid', 'true'));
     fields.forEach(field => { field.value = ''; });
     fields[0].focus();
   }

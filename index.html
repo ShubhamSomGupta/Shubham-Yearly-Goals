@@ -1,9 +1,32 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Unlock portfolio</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f3f8fa;color:#172b37;font:16px/1.5 system-ui;min-height:100svh;display:grid;place-items:center;padding:20px}main{width:min(100%,360px);padding:32px;background:white;border:1px solid #d2dfe4;border-radius:16px}h1{font-size:25px;margin:0 0 24px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:600;padding:0}.digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}input{width:100%;height:52px;text-align:center;border:1px solid #78929b;border-radius:7px;font:600 22px system-ui}input:focus-visible{outline:2px solid #006ad1;outline-offset:1px}#error{color:#943b30;margin:12px 0 0}#error:empty{margin:0}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}</style>
-<main><h1>Unlock portfolio</h1><fieldset><legend>PIN</legend><div class="digits">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Unlock</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 20px;
+  background: #e8edf2; color: #202e43; font: 16px/1.5 system-ui; }
+main { width: min(100%, 390px); padding: clamp(24px, 5vw, 40px); border: 0;
+  border-radius: 30px; background: #e8edf2; box-shadow: -8px -8px 22px #ffffffc9, 8px 10px 24px #293c5724; }
+h1 { font-size: clamp(25px, 5vw, 32px); line-height: 1.2; letter-spacing: -.04em; margin: 0 0 28px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-weight: 650; padding: 0; }
+.digits { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(6px, 2vw, 12px); margin-top: 10px; }
+input { width: 100%; height: 58px; padding: 0; text-align: center; border: 0;
+  border-radius: 15px; background: #e8edf2; color: #202e43; font: 600 24px system-ui;
+  box-shadow: inset 3px 3px 7px #293c5724, inset -3px -3px 7px #ffffffdb; }
+@media (hover: hover) { input:enabled:hover { background: #f1f3fa; } }
+input:active { background: #dce1eb; }
+input:focus-visible { outline: 3px solid #214cb1; outline-offset: 3px; }
+input:disabled { cursor: wait; color: #46566b; background: #dce1eb; box-shadow: none; }
+input[aria-invalid="true"] { background: #f5e4e1; }
+#error { color: #90302d; }
+#error, #status { margin: 16px 0 0; }
+#error:empty, #status:empty { margin: 0; }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #e8edf2; }
+@media (forced-colors: active) { input { outline: 1px solid FieldText; } input:focus-visible { outline: 3px solid Highlight; } }
+</style>
+<main><h1>Unlock</h1><fieldset aria-describedby="error"><legend>PIN</legend><div class="digits">
 <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 1 of 4" autofocus>
 <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 2 of 4">
 <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 3 of 4">
 <input type="password" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Digit 4 of 4">
-</div></fieldset><p role="alert" id="error"></p></main>
-<script type="module" src="./unlock.js?v=pin4"></script></html>
+</div></fieldset><p role="status" id="status"></p><p role="alert" id="error"></p></main>
+<script type="module" src="./unlock.js?v=34c2d0c7d9c4"></script></html>
